@@ -103,6 +103,12 @@
   .glegend{display:flex;flex-wrap:wrap;gap:18px;margin-top:6px;font-size:12.5px;color:var(--sub)}
   .glegend .lg{display:inline-flex;align-items:center;gap:6px}
   .small{font-size:12px;color:var(--sub)}
+  details.steps{margin:4px 0 6px;border:1px solid var(--line2);border-radius:7px;padding:8px 12px;background:#fcfcf9}
+  details.steps summary{cursor:pointer;font-weight:600;color:var(--accent)}
+  .steps-t{width:auto;min-width:280px;margin:10px 0}
+  .steps-ol{padding-left:20px;font-size:13.5px}
+  .steps-ol li{margin-bottom:8px}
+  .lead a{color:var(--accent)}
   @media(max-width:640px){.wrap{padding:14px 10px 70px}.hfield input{width:108px}}
 </style>
 </head>
@@ -110,7 +116,7 @@
 <div class="wrap">
   <a href="index.html" class="no-print" style="display:inline-block;font-size:.78rem;font-weight:600;color:#0a4d58;text-decoration:none;margin-bottom:12px">← あおい技術サービス事務所（ツール一覧）</a>
   <h1>作業環境測定 管理区分判定</h1>
-  <p class="lead">カテゴリを選び、A測定・B測定の個数と測定値を入力して「判定」を押してください。（1日測定／幾何標準偏差・標準偏差はいずれも標本標準偏差 n−1 で算出）</p>
+  <p class="lead">カテゴリを選び、A測定・B測定の個数と測定値を入力して「判定」を押してください。（1日測定／幾何標準偏差・標準偏差はいずれも標本標準偏差 n−1 で算出）<br>試験勉強に使う方へ：判定のあとに「計算の途中」を開くと、対数の値と評価値の式を順に確かめられます。式の意味は<a href="/sokuteishi/keisan/#hyoka">計算問題の解き方</a>へ。</p>
 
   <div class="cats" id="cats">
     <button class="cat active" data-cat="dust">粉じん</button>
@@ -403,7 +409,7 @@ function geoStats(vals){
   const sigma1=Math.pow(10,logS1);
   const logST=Math.sqrt(logS1*logS1+0.084),sigmaT=Math.pow(10,logST);
   const EA1=Math.pow(10,meanLog+1.645*logST),EA2=Math.pow(10,meanLog+1.151*(logS1*logS1+0.084));
-  return {n,M1,sigma1,sigmaT,EA1,EA2,single:n<2};
+  return {n,M1,sigma1,sigmaT,EA1,EA2,single:n<2,logs,meanLog,logS1,logST};
 }
 function noiseStats(vals){
   const above=vals.filter(v=>v>=80);
@@ -507,7 +513,7 @@ function renderChem(aVals,bVals,bRaws,hasB,E,K){
     `<tr><td class="lbl">A測定の結果</td><td>${opts3([["E<sub>A1</sub> &lt; E",aDiv===1],["E<sub>A1</sub> ≧ E ≧ E<sub>A2</sub>",aDiv===2],["E<sub>A2</sub> &gt; E",aDiv===3]])}<div class="small" style="margin-top:5px">→ A測定区分 第${ROMAN[aDiv]}</div></td></tr>`+
     `<tr><td class="lbl">B測定の結果</td><td>${hasB?opts3([["C<sub>B</sub> &lt; E",bDiv===1],["E ≦ C<sub>B</sub> ≦ 1.5E",bDiv===2],["C<sub>B</sub> &gt; 1.5E",bDiv===3]])+`<div class="small" style="margin-top:5px">→ B測定区分 第${ROMAN[bDiv]}</div>`:'<span class="small">B測定なし（A測定のみで判定）</span>'}</td></tr>`+
     `<tr><td class="lbl">管理区分</td><td><span class="badge d${kanri}">第${kanri}管理区分</span></td></tr>`+
-    '</table>';
+    '</table>'+chemSteps(aVals,st);
   r.hidden=false;
   let g='<h2>グラフ</h2>';
   const ga=chemAGraph(st.M1,st.sigma1,e);g+='<div class="gblock"><h3>A測定（σ₁ × M₁/E）</h3>'+ga.svg+ga.notes+'</div>';
@@ -516,6 +522,27 @@ function renderChem(aVals,bVals,bRaws,hasB,E,K){
   r.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function opts3(arr){return '<div class="opts">'+arr.map((o,i)=>`<span class="opt ${o[1]?"on d"+(i+1):""}">${o[0]}</span>`).join("")+'</div>';}
+
+/* ===== 計算の途中（試験の手計算との答え合わせ用） ===== */
+function f4(x){return (x==null||!isFinite(x))?"—":x.toFixed(4);}
+function chemSteps(aVals,st){
+  const rows=aVals.map((v,i)=>`<tr><td>${i+1}</td><td class="val">${sig(v,4)}</td><td class="val">${f4(st.logs[i])}</td></tr>`).join("");
+  const v2=st.logS1*st.logS1;
+  let h='<details class="steps"><summary>計算の途中を見る（手計算との答え合わせ用）</summary>'+
+    '<p class="small">対数はすべて常用対数（log₁₀）です。途中の値は小数第4位まで表示し、計算は丸めずに続けています。</p>'+
+    '<table class="rtable steps-t"><tr><th>№</th><th>A測定値 C<sub>i</sub></th><th>log C<sub>i</sub></th></tr>'+rows+'</table>'+
+    '<ol class="steps-ol">'+
+    `<li>対数の平均：log M₁ ＝ Σ log C<sub>i</sub> ÷ n ＝ ${f4(st.logs.reduce((a,b)=>a+b,0))} ÷ ${st.n} ＝ <b>${f4(st.meanLog)}</b>　→　M₁ ＝ 10<sup>${f4(st.meanLog)}</sup> ＝ ${sig(st.M1,4)}</li>`+
+    (st.single?'<li>測定点が1点のため、幾何標準偏差は計算できません（log σ₁ ＝ 0 として扱っています）。</li>':
+    `<li>対数の標準偏差：log σ₁ ＝ √{ Σ(log C<sub>i</sub> − log M₁)² ÷ (n − 1) } ＝ <b>${f4(st.logS1)}</b>　→　σ₁ ＝ 10<sup>${f4(st.logS1)}</sup> ＝ ${sig(st.sigma1,4)}</li>`)+
+    `<li>日間変動を加える：log² σ₁ ＋ 0.084 ＝ ${f4(v2)} ＋ 0.084 ＝ <b>${f4(v2+0.084)}</b><br><span class="small">0.084 は、日間変動の幾何標準偏差 1.95 の対数の2乗（log² 1.95 ≒ 0.084）です。</span></li>`+
+    `<li>第1評価値：log E<sub>A1</sub> ＝ log M₁ ＋ 1.645 × √(log² σ₁ ＋ 0.084) ＝ ${f4(st.meanLog)} ＋ 1.645 × ${f4(st.logST)} ＝ <b>${f4(st.meanLog+1.645*st.logST)}</b>　→　E<sub>A1</sub> ＝ ${sig(st.EA1,4)}<br><span class="small">1.645 は、標準正規分布の上側5％点です。</span></li>`+
+    `<li>第2評価値：log E<sub>A2</sub> ＝ log M₁ ＋ 1.151 × (log² σ₁ ＋ 0.084) ＝ ${f4(st.meanLog)} ＋ 1.151 × ${f4(v2+0.084)} ＝ <b>${f4(st.meanLog+1.151*(v2+0.084))}</b>　→　E<sub>A2</sub> ＝ ${sig(st.EA2,4)}<br><span class="small">第2評価値は、算術平均濃度の推定値です。</span></li>`+
+    '</ol>'+
+    '<p class="small">式の意味と、試験での出され方は、<a href="/sokuteishi/keisan/#hyoka">作業環境測定士試験 過去問解説「計算問題の解き方」</a>で説明しています。</p>'+
+    '</details>';
+  return h;
+}
 
 /* ===== 結果描画（騒音） ===== */
 function renderNoise(aVals,bVals,bRaws,hasB){
