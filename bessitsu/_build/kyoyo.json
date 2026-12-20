@@ -1,0 +1,244 @@
+{
+  "_readme": "別室・教養の間のデータ。回・分野・指導要領の項目・大学のテーマのつながりはすべてここで管理し、python3 bessitsu/_build/build.py で /bessitsu/ 以下の HTML を作り直す。回を公開したら episodes の status を published にして url を入れる。",
+  "magazine": "https://note.com/aoi_s_office/m/mabb8cae6397a",
+  "episodes": {
+    "gakko": {
+      "title": "学校はなぜ「暇」なのか",
+      "status": "published",
+      "date": "2026-12-20",
+      "url": "https://note.com/aoi_s_office/n/n06413c9be85b",
+      "fields": ["gengo", "rinri"],
+      "label": "学校",
+      "books": "アリストテレス『政治学』『ニコマコス倫理学』、『孟子』滕文公上",
+      "q": "school の語源は、ギリシャ語の σχολή（スコレー、暇）。暇な人たちは何をしていて、それがなぜ学校の名になったのか。"
+    },
+    "musa": {
+      "title": "音楽と博物館は、なぜ同じ女神の名を持つのか",
+      "status": "next",
+      "fields": ["geijutsu", "rekishi"],
+      "label": "ムーサ",
+      "books": "ヘシオドス『神統記』、プラトン『パイドン』",
+      "q": "music と museum は、どちらも詩と学芸の女神 Μοῦσα（ムーサ）から。「ムーサの技」と「ムーサの家」とは何だったのか。"
+    },
+    "gaku": {
+      "title": "「學」の中には何が描かれているか",
+      "status": "plan",
+      "fields": ["gengo"],
+      "books": "『説文解字』、『論語』学而篇",
+      "q": "旧字の「學」を部品に分けて、学ぶことの原風景を探る。字の成り立ちの説の違いも並べて見る。"
+    },
+    "wokashi": {
+      "title": "「をかし」は何がおかしいのか",
+      "status": "plan",
+      "fields": ["gengo", "geijutsu"],
+      "label": "をかし",
+      "books": "『枕草子』",
+      "q": "清少納言の「をかし」は、いまの「おかしい」とどこが同じで、どこが違うのか。"
+    },
+    "bi": {
+      "title": "「美」は羊が大きいことか",
+      "status": "plan",
+      "fields": ["geijutsu", "rinri"],
+      "label": "美",
+      "books": "『説文解字』",
+      "q": "「美」と「善」は、なぜ同じ羊を持つのか。字の説の違いから、美と善の関係へ。"
+    },
+    "shi": {
+      "title": "「史」は記録を手に持つ人",
+      "status": "plan",
+      "fields": ["gengo", "rekishi"],
+      "label": "史",
+      "books": "司馬遷『史記』太史公自序",
+      "q": "「史」の字の成り立ちから、歴史を書くという仕事の始まりへ。"
+    },
+    "bijutsu": {
+      "title": "「美術」という言葉は万博のために作られた",
+      "status": "plan",
+      "fields": ["geijutsu", "shakai"],
+      "label": "美術",
+      "books": "明治の博覧会の文書、岡倉天心",
+      "q": "明治の日本は、西洋の art をどう訳し、どう制度にしたのか。"
+    },
+    "shizen": {
+      "title": "自然は「じねん」だった",
+      "status": "plan",
+      "fields": ["rinri", "risu"],
+      "label": "自然",
+      "books": "『老子』、アリストテレス『自然学』",
+      "q": "φύσις（ピュシス）、natura（ナートゥーラ）、自然。理科の「自然」と老子の「自然」はどうつながるのか。"
+    },
+    "keizai": {
+      "title": "経済は家の切り盛りから",
+      "status": "plan",
+      "fields": ["rinri", "shakai"],
+      "label": "経済",
+      "books": "クセノフォン『家政論』、太宰春台『経済録』",
+      "q": "οἰκονομία（オイコノミアー、家の切り盛り）と「経世済民」。二つの「経済」が明治に出会う。"
+    },
+    "data": {
+      "title": "データは「与えられたもの」",
+      "status": "plan",
+      "fields": ["risu", "shakai"],
+      "label": "データ",
+      "books": "エウクレイデス『デドメナ（与件）』",
+      "q": "datum（ダトゥム、与えられたもの）から data へ。数学の言葉が、社会の言葉になるまで。"
+    }
+  },
+  "sources": {
+    "mext_kaisetsu": {"title": "文部科学省「高等学校学習指導要領解説」（平成30年告示）", "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1407074.htm"},
+    "mext_taisho": {"title": "文部科学省「高等学校学習指導要領 比較対照表」（平成30年告示の本文を含む）", "url": "https://www.mext.go.jp/a_menu/shotou/new-cs/1407080.htm"},
+    "mext_kokugo": {"title": "高等学校学習指導要領 比較対照表（国語）", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/07/13/1407085_2.pdf"},
+    "mext_chireki": {"title": "高等学校学習指導要領 比較対照表（地理歴史）", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/07/13/1407085_3.pdf"},
+    "mext_komin": {"title": "高等学校学習指導要領 比較対照表（公民）", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/07/13/1407085_4.pdf"},
+    "mext_sugaku": {"title": "高等学校学習指導要領 比較対照表（数学）", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/07/13/1407085_5.pdf"},
+    "mext_rika": {"title": "高等学校学習指導要領 比較対照表（理科）", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/07/13/1407085_6.pdf"},
+    "mext_geijutsu": {"title": "高等学校学習指導要領 比較対照表（芸術）", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/07/13/1407085_9.pdf"},
+    "mext_gaikokugo": {"title": "高等学校学習指導要領 比較対照表（外国語）", "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2018/07/13/1407085_12.pdf"},
+    "scj_list": {"title": "日本学術会議「大学教育の分野別質保証のための教育課程編成上の参照基準」一覧", "url": "https://www.scj.go.jp/ja/member/iinkai/daigakuhosyo/daigakuhosyo.html"},
+    "scj_gengo": {"title": "参照基準 言語・文学分野（日本学術会議、2012年11月30日）", "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-22-h166-3.pdf"},
+    "scj_tetsugaku": {"title": "参照基準 哲学分野（日本学術会議、2016年3月23日）", "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-23-h160323.pdf"},
+    "scj_rekishi": {"title": "参照基準 歴史学分野（日本学術会議、2014年9月9日）", "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-22-h140909.pdf"},
+    "scj_seiji": {"title": "参照基準 政治学分野（日本学術会議、2014年9月10日）", "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-22-h140910.pdf"},
+    "scj_keizai": {"title": "参照基準 経済学分野（日本学術会議、2014年8月29日）", "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-22-h140829.pdf"},
+    "scj_suri": {"title": "参照基準 数理科学分野（日本学術会議、2013年9月18日）", "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-22-h130918.pdf"},
+    "scj_butsuri": {"title": "参照基準 物理学・天文学分野（日本学術会議、2016年10月3日）", "url": "https://www.scj.go.jp/ja/info/kohyo/pdf/kohyo-23-h161003.pdf"}
+  },
+  "fields": [
+    {
+      "id": "gengo",
+      "name": "言語・文学",
+      "hs_short": "国語・外国語",
+      "un_short": "言語学・文学",
+      "wide": [0, 0], "narrow": [0, 0],
+      "intro": "言葉そのものの仕組みと歴史、そして言葉で書かれた作品を読む分野です。高校では国語と外国語、大学では言語学・文学・文献学がここに入ります。",
+      "hs_subjects": "国語：現代の国語・言語文化（どちらも必履修）、論理国語、文学国語、国語表現、古典探究／外国語：英語コミュニケーションⅠ〜Ⅲ、論理・表現Ⅰ〜Ⅲ",
+      "hs": [
+        {"id": "hs-gengobunka-a", "subject": "言語文化", "head": "日本の言語文化と外国の文化", "quote": "我が国の言語文化の特質や我が国の文化と外国の文化との関係について理解すること。", "where": "言語文化〔知識及び技能〕(2)ア", "src": "mext_kokugo", "eps": ["gakko"]},
+        {"id": "hs-gengobunka-u", "subject": "言語文化", "head": "文語のきまりと訓読のきまり", "quote": "古典の世界に親しむために，古典を読むために必要な文語のきまりや訓読のきまり，古典特有の表現などについて理解すること。", "where": "言語文化〔知識及び技能〕(2)ウ", "src": "mext_kokugo", "eps": ["gakko", "shi"]},
+        {"id": "hs-gengobunka-e", "subject": "言語文化", "head": "文字と言葉の移り変わり", "quote": "時間の経過や地域の文化的特徴などによる文字や言葉の変化について理解を深め，古典の言葉と現代の言葉とのつながりについて理解すること。", "where": "言語文化〔知識及び技能〕(2)エ", "src": "mext_kokugo", "eps": ["gakko", "gaku", "wokashi"]},
+        {"id": "hs-gengobunka-goi", "subject": "言語文化", "head": "語句の文化的背景と語彙", "quote": "我が国の言語文化に特徴的な語句の量を増し，それらの文化的背景について理解を深め，文章の中で使うことを通して，語感を磨き語彙を豊かにすること。", "where": "言語文化〔知識及び技能〕(1)ウ", "src": "mext_kokugo", "eps": ["gakko", "wokashi"]},
+        {"id": "hs-koten", "subject": "古典探究", "head": "伝統的な言語文化への理解", "quote": "生涯にわたる社会生活に必要な国語の知識や技能を身に付けるとともに，我が国の伝統的な言語文化に対する理解を深めることができるようにする。", "where": "古典探究 目標(1)", "src": "mext_kokugo", "eps": ["wokashi", "shi"]},
+        {"id": "hs-eigo", "subject": "英語コミュニケーションⅠ", "head": "新しく覚える語", "text": "小学校・中学校で学んだ語に、400〜600語程度の新語を加えて扱う。", "where": "英語コミュニケーションⅠ 内容(1)", "src": "mext_gaikokugo", "eps": ["gakko", "musa"]}
+      ],
+      "un_basis": ["scj_gengo"],
+      "un_note": "日本学術会議の参照基準（言語・文学分野）は、言語・個別の言語・文学の三つを切り離せないものとして扱い、学生が身につける素養を「知識と理解」と「能力」に分けて示しています。下の見出しはその項目で、説明は原文を要約したものです。",
+      "un": [
+        {"id": "un-literacy", "head": "文学はもともと「リテラシー」", "text": "文学は本来、文字と文章を読み書きする力と、それに伴う教養を指していた。文字が生まれて、言葉の成果が時と場所を越えて伝わるようになった。", "where": "1 定義、2 固有の特性", "src": "scj_gengo", "eps": ["musa", "gaku"]},
+        {"id": "un-gengo", "head": "言語の基本知識", "text": "言語の構造、方言や文体を含む多様性、音声の仕組み、言語と社会の関係を理解する。", "where": "3(1) 知識と理解", "src": "scj_gengo", "eps": ["gakko"]},
+        {"id": "un-kobetsu", "head": "母語を外から見る", "text": "感覚的に語られがちな母語を、外国語の学習で得た説明の枠組みを使って客観的にとらえる。", "where": "3(1) 知識と理解", "src": "scj_gengo", "eps": ["gakko", "wokashi"]},
+        {"id": "un-text", "head": "テクストの生まれ方・伝わり方", "text": "テクストがどう生まれ、伝えられ、受けとられてきたか、その背後の文脈が意味にどう関わるかを理解する。", "where": "3(1) 知識と理解", "src": "scj_gengo", "eps": ["gakko", "musa", "shi"]},
+        {"id": "un-dokkai", "head": "精密に読み、文献を吟味する力", "text": "テクストを精密に読み、文脈に注意を払い、文献を批判的に吟味して発表する力。", "where": "3(2) 能力", "src": "scj_gengo", "eps": ["gakko", "musa"]}
+      ]
+    },
+    {
+      "id": "rinri",
+      "name": "倫理・思想",
+      "hs_short": "公共・倫理",
+      "un_short": "哲学・倫理学",
+      "wide": [1, 0], "narrow": [0, 1],
+      "intro": "人はどう生きるべきか、世界をどう理解するかを、古今東西の思想家とともに考える分野です。高校では公民の「公共」と「倫理」、大学では哲学・倫理学・中国哲学・宗教学などがここに入ります。",
+      "hs_subjects": "公民：公共（必履修）、倫理、政治・経済",
+      "hs": [
+        {"id": "hs-rinri-a1", "subject": "倫理", "head": "人間としての在り方生き方", "text": "「幸福，愛，徳など」「善，正義，義務など」に着目して、人間の存在や価値に関わる基本的な課題を考える。", "where": "倫理 内容A(1)", "src": "mext_komin", "eps": ["gakko", "bi"]},
+        {"id": "hs-rinri-sentetsu", "subject": "倫理", "head": "東西の先哲の思想", "quote": "古代ギリシアから近代までの思想，キリスト教，イスラーム，仏教，儒教などの基本的な考え方を代表する先哲の思想", "where": "倫理 内容の取扱い", "src": "mext_komin", "eps": ["gakko", "shizen", "keizai"]},
+        {"id": "hs-rinri-genten", "subject": "倫理", "head": "原典を読む", "text": "古今東西の先哲の思想について、原典の日本語訳などの資料から、在り方生き方に関わる情報を読み取る技能を身につける。", "where": "倫理 内容A(1)ア(ｵ)", "src": "mext_komin", "eps": ["gakko"]},
+        {"id": "hs-kokyo", "subject": "公共", "head": "幸福・正義・公正", "quote": "行為の結果である個人や社会全体の幸福を重視する考え方や，行為の動機となる公正などの義務を重視する考え方", "where": "公共 内容A(2)ア(ｱ)", "src": "mext_komin", "eps": []}
+      ],
+      "un_basis": ["scj_tetsugaku"],
+      "un_note": "日本学術会議の参照基準（哲学分野）は、西洋哲学、科学哲学、倫理学、美学芸術学、日本思想史、中国哲学、インド哲学（仏教学を含む）、宗教学の八つを「哲学系諸学」としてまとめています。下の見出しは素養の項目で、説明は原文の要約です。",
+      "un": [
+        {"id": "un-chosaku", "head": "東西の思想家の著作を読む", "text": "東西の主要な哲学者・思想家の著作に見られる概念や思想を理解する。", "where": "4(1) 知識と理解", "src": "scj_tetsugaku", "eps": ["gakko", "musa", "shizen"]},
+        {"id": "un-hikaku", "head": "比べて見る視点", "text": "異なる思想や文化を比較して分析する視点を身につける。", "where": "4(1) 知識と理解", "src": "scj_tetsugaku", "eps": ["gakko", "keizai", "shizen"]},
+        {"id": "un-gainen", "head": "真・善・美、自由と正義", "text": "「真、善、美、聖」といった基本的な価値や、「存在」「知識」「自由」「正義」などの概念を、具体的な事例に即して理解する。", "where": "4(1) 知識と理解", "src": "scj_tetsugaku", "eps": ["bi"]},
+        {"id": "un-chugoku", "head": "中国哲学・日本思想史", "text": "哲学系諸学には、西洋哲学と並んで中国哲学と日本思想史が含まれる。", "where": "哲学系諸学の範囲", "src": "scj_tetsugaku", "eps": ["gakko", "shizen", "keizai"]},
+        {"id": "un-text-tetsu", "head": "哲学のテキストを読む力", "text": "哲学的なテキスト（芸術作品など文字以外の資料も含む）を理解する力と、問題を立てて分析する力。", "where": "4(2) 能力", "src": "scj_tetsugaku", "eps": ["gakko"]}
+      ]
+    },
+    {
+      "id": "risu",
+      "name": "理数",
+      "hs_short": "数学・理科",
+      "un_short": "数理科学・物理学",
+      "wide": [2, 0], "narrow": [0, 2],
+      "intro": "数と形、自然の法則を扱う分野です。ここでは、理系の言葉や記号に残る古い言葉の痕跡と、数学や科学がどのように生まれたかに光を当てます。",
+      "hs_subjects": "数学：数学Ⅰ（必履修）、数学Ⅱ・Ⅲ、数学A・B・C／理科：科学と人間生活、物理基礎・物理、化学基礎・化学、生物基礎・生物、地学基礎・地学",
+      "hs": [
+        {"id": "hs-sugaku-a3", "subject": "数学A", "head": "数学と人間の活動", "quote": "数学史的な話題，数理的なゲームやパズルなどを通して，数学と文化との関わりについての理解を深めること。", "where": "数学A 内容(3)ア(ｲ)", "src": "mext_sugaku", "eps": ["musa", "data"]},
+        {"id": "hs-kagaku", "subject": "科学と人間生活", "head": "科学技術の発展", "quote": "身近な科学技術の例を取り上げ，その変遷と人間生活の変化との関わりを扱うこと。", "where": "科学と人間生活 内容(1)の取扱い", "src": "mext_rika", "eps": ["shizen"]},
+        {"id": "hs-butsuri", "subject": "物理基礎", "head": "物理の歴史にも触れる", "quote": "熱機関に関する歴史的な事項や熱が仕事に変わる際の不可逆性にも触れること。", "where": "物理基礎 内容の取扱い", "src": "mext_rika", "eps": []}
+      ],
+      "un_basis": ["scj_suri", "scj_butsuri"],
+      "un_note": "日本学術会議の参照基準のうち、数理科学分野と物理学・天文学分野を骨組みにしています。説明は原文の要約です。",
+      "un": [
+        {"id": "un-koori", "head": "公理から論理で導く", "text": "数学は古代ギリシャで学問の体系として整えられ、公理・公準と定義から論理によって結果を導く方法が確立した。", "where": "数理科学 2 定義", "src": "scj_suri", "eps": ["data"]},
+        {"id": "un-ennueki", "head": "演繹の数学、帰納の統計学", "text": "数学は主に演繹的な論理を、統計学は帰納的な論理を使う。統計学はデータに基づいて現象を理解し判断する方法論である。", "where": "数理科学 2 定義、3(2)", "src": "scj_suri", "eps": ["data"]},
+        {"id": "un-newton", "head": "アリストテレスからニュートンへ", "text": "物理学の源流は古代のアリストテレスの宇宙論・運動論やアルキメデスにあり、実験と論証による物理学は16世紀以降に形づくられた。ニュートンは1687年に運動の三法則と万有引力の法則を示した。", "where": "物理学・天文学 2・3", "src": "scj_butsuri", "eps": ["gakko", "shizen"]},
+        {"id": "un-tenmon", "head": "天文学と世界観", "text": "天文学は人類最古の学問の一つで、暦や航海術を通じて文明や世界観に影響してきた。", "where": "物理学・天文学 3", "src": "scj_butsuri", "eps": []}
+      ]
+    },
+    {
+      "id": "rekishi",
+      "name": "歴史",
+      "hs_short": "歴史総合・探究",
+      "un_short": "史学・考古学",
+      "wide": [0, 1], "narrow": [1, 0],
+      "intro": "過去に起きたことを選び取り、その意味を考える分野です。言葉は、それを必要とした時代の証人でもあります。",
+      "hs_subjects": "地理歴史：歴史総合・地理総合（どちらも必履修）、日本史探究、世界史探究、地理探究",
+      "hs": [
+        {"id": "hs-rekishisogo-b", "subject": "歴史総合", "head": "近代化と私たち", "text": "大項目B「近代化と私たち」。明治の学制のように、近代の制度とともに生まれた言葉がここに重なる。", "where": "歴史総合 内容B", "src": "mext_chireki", "eps": ["gakko", "bijutsu", "keizai"]},
+        {"id": "hs-sekaishi-b", "subject": "世界史探究", "head": "諸地域の歴史的特質の形成", "text": "大項目B「諸地域の歴史的特質の形成」。古代ギリシャのポリスや、古代中国の諸子の時代がここに入る。", "where": "世界史探究 内容B", "src": "mext_chireki", "eps": ["gakko", "musa"]},
+        {"id": "hs-nihonshi-a", "subject": "日本史探究", "head": "原始・古代の日本と東アジア", "text": "大項目A「原始・古代の日本と東アジア」。漢字と漢文を受け入れた時代。", "where": "日本史探究 内容A", "src": "mext_chireki", "eps": ["shi", "gaku"]}
+      ],
+      "un_basis": ["scj_rekishi"],
+      "un_note": "日本学術会議の参照基準（歴史学分野）を骨組みにしています。説明は原文の要約です。",
+      "un": [
+        {"id": "un-hosetsu", "head": "歴史学が包む広い範囲", "text": "歴史学は、美術史・科学史・技術史・経済史・政治史のほか、文学史・哲学史・教育史などを含む。", "where": "2 定義", "src": "scj_rekishi", "eps": ["gakko", "musa", "bijutsu"]},
+        {"id": "un-shiryo", "head": "あらゆるものが史料になる", "text": "文字資料や考古資料のほか、絵画・彫刻・建造物、さらに地名・神話・伝承・歌謡・祭礼のように形の残らないものも史料になる。偽作を見抜く慎重さも求められる。", "where": "史料について", "src": "scj_rekishi", "eps": ["musa"], "densho": true},
+        {"id": "un-ikkokushi", "head": "一国史を越えて", "text": "日本・アジア・世界を結んで考え、国民国家を単位にした一国史的な見方を乗り越えることが課題とされる。", "where": "地域と世界", "src": "scj_rekishi", "eps": ["gakko", "shi"]},
+        {"id": "un-rekishikan", "head": "歴史の見方は一つではない", "text": "歴史の見方は立場によって異なりうる。自分の立場とともに、他者の立場を理解し尊重することが大切とされる。", "where": "4(2) 歴史観の多様性", "src": "scj_rekishi", "eps": []}
+      ]
+    },
+    {
+      "id": "geijutsu",
+      "name": "芸術",
+      "hs_short": "音楽・美術・書道",
+      "un_short": "美学・美術史",
+      "wide": [1, 1], "narrow": [1, 1],
+      "intro": "音・形・文字の美しさを、作る側と味わう側の両方から考える分野です。「芸術」「美術」という言葉そのものも、この連載の題材になります。",
+      "hs_subjects": "芸術：音楽Ⅰ〜Ⅲ、美術Ⅰ〜Ⅲ、工芸Ⅰ〜Ⅲ、書道Ⅰ〜Ⅲ",
+      "hs": [
+        {"id": "hs-ongaku", "subject": "音楽Ⅰ", "head": "音楽の文化的・歴史的背景", "quote": "音楽の特徴と文化的・歴史的背景，他の芸術との関わり", "where": "音楽Ⅰ B鑑賞", "src": "mext_geijutsu", "eps": ["musa"]},
+        {"id": "hs-bijutsu", "subject": "美術Ⅰ", "head": "美術の歴史と美術文化", "quote": "日本及び諸外国の美術作品や文化遺産などから美意識や創造性などを感じ取り，日本の美術の歴史や表現の特質，それぞれの国の美術文化について考え，見方や感じ方を深めること。", "where": "美術Ⅰ B鑑賞", "src": "mext_geijutsu", "eps": ["musa", "bijutsu", "wokashi"]},
+        {"id": "hs-shodo", "subject": "書道Ⅰ", "head": "漢字の書体の移り変わり", "quote": "漢字の書体の変遷，仮名の成立等", "where": "書道Ⅰ B鑑賞", "src": "mext_geijutsu", "eps": ["gakko", "gaku", "bi"]}
+      ],
+      "un_basis": ["scj_tetsugaku", "scj_rekishi"],
+      "un_note": "日本学術会議の参照基準には芸術だけの分野はありません。ここでは、哲学分野に含まれる「美学芸術学」と、歴史学分野に含まれる「美術史」の記述を骨組みにしています。説明は原文の要約です。",
+      "un": [
+        {"id": "un-bigaku", "head": "美学芸術学", "text": "芸術の理論や歴史が前提にしている「美」「作品」「様式」などの概念を、原理から考える。近年は感性の学としての面も注目されている。", "where": "哲学分野 美学芸術学", "src": "scj_tetsugaku", "eps": ["bi", "wokashi"]},
+        {"id": "un-geijutsushi", "head": "芸術史と、美術館・博物館", "text": "芸術作品は作者とその時代の世界観を表すものとして読む。個々の芸術史の知識が求められ、美術館・博物館の見学も学修の方法として挙げられている。", "where": "哲学分野 4(1)・学修方法", "src": "scj_tetsugaku", "eps": ["musa"]},
+        {"id": "un-bijutsushi", "head": "美術史", "text": "造形物から過去の文化や社会を理解する。一国の美術史を越えること、文化財や美術館・博物館の社会的な意義を理解することが課題とされる。", "where": "歴史学分野 美術史", "src": "scj_rekishi", "eps": ["musa", "bijutsu"]}
+      ]
+    },
+    {
+      "id": "shakai",
+      "name": "社会",
+      "hs_short": "政治・経済・地理",
+      "un_short": "政治学・経済学",
+      "wide": [2, 1], "narrow": [1, 2],
+      "intro": "人が集まって決めごとをし、ものを分け合う仕組みを考える分野です。「政治」「経済」「社会」は、どれも明治に今の意味を与えられた言葉です。",
+      "hs_subjects": "公民：公共（必履修）、政治・経済／地理歴史：地理総合（必履修）、地理探究",
+      "hs": [
+        {"id": "hs-seikei-a", "subject": "政治・経済", "head": "現代日本の政治・経済", "text": "大項目A「現代日本における政治・経済の諸課題」。", "where": "政治・経済 内容A", "src": "mext_komin", "eps": ["keizai"]},
+        {"id": "hs-seikei-b", "subject": "政治・経済", "head": "グローバル化する国際社会", "text": "大項目B「グローバル化する国際社会の諸課題」。", "where": "政治・経済 内容B", "src": "mext_komin", "eps": ["data"]}
+      ],
+      "un_basis": ["scj_seiji", "scj_keizai"],
+      "un_note": "日本学術会議の参照基準のうち、政治学分野と経済学分野を骨組みにしています。説明は原文の要約です。",
+      "un": [
+        {"id": "un-seijishiso", "head": "政治思想・政治理論", "text": "政治学の七つの領域（政治思想・政治理論、政治史、政治過程論、国際政治、比較政治・地域研究、行政学、公共政策）の一つ。政治思想を学ぶことで、政治の姿が一つではないことを知る。", "where": "政治学 3(2)・4(2)", "src": "scj_seiji", "eps": ["gakko"]},
+        {"id": "un-liberal", "head": "リベラル・デモクラシーの起源", "text": "リベラル・デモクラシーの歴史的な起源と、それが前提とする価値（自由主義と民主主義の緊張関係を含む）を知る。", "where": "政治学 4(2)", "src": "scj_seiji", "eps": []},
+        {"id": "un-keizaishi", "head": "経済の思想と学説の歴史", "text": "経済学の思想・学説・分析手法と、それらが歴史的にどう形づくられたかを知ることが、社会人の常識として挙げられている。", "where": "経済学 4(1)", "src": "scj_keizai", "eps": ["keizai"]},
+        {"id": "un-suryo", "head": "数値データを読む力", "text": "数値データを理解し活用する力、論理的・批判的に考える力。", "where": "経済学 4(2)", "src": "scj_keizai", "eps": ["data"]}
+      ]
+    }
+  ]
+}

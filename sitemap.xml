@@ -5,4 +5,13 @@
   <url><loc>https://aoi-s-office.jp/gloveselect</loc><priority>0.8</priority></url>
   <url><loc>https://aoi-s-office.jp/kanrikubun</loc><priority>0.8</priority></url>
   <url><loc>https://aoi-s-office.jp/tanikansan</loc><priority>0.8</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/kyoyo/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/densho/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/kyoyo/gengo/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/kyoyo/rinri/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/kyoyo/risu/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/kyoyo/rekishi/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/kyoyo/geijutsu/</loc><priority>0.5</priority></url>
+  <url><loc>https://aoi-s-office.jp/bessitsu/kyoyo/shakai/</loc><priority>0.5</priority></url>
 </urlset>
